@@ -2650,19 +2650,7 @@
             )
           ),
 
-          h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', justifySelf: 'end', gap: '0.6rem', flexShrink: 0 } },
-            h('button', {
-              type: 'button',
-              onClick: () => triggerGitOpsSync(),
-              title: `Auto-syncs every 3m · Click to sync now from ${gitOpsSync.repo}`,
-              className: 'os-btn os-btn-teal tabular-nums',
-              style: { fontSize: '11px', padding: '0.3rem 0.5rem', width: '142px', justifyContent: 'center', whiteSpace: 'nowrap' }
-            },
-              gitOpsSync.status === 'syncing'
-                ? 'Syncing...'
-                : (gitOpsSync.lastCommitSha ? `Sync @${gitOpsSync.lastCommitSha} ↻` : 'Sync Git ↻')
-            )
-          )
+          h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', justifySelf: 'end', gap: '0.6rem', flexShrink: 0 } })
         ),
 
         // --- 2-COLUMN WORKSPACE: LEFT PROFILE SIDEBAR + MAIN CONTENT ---
@@ -2721,27 +2709,6 @@
             )
           ),
           h('div', { style: { display: 'flex', height: '100%', flexShrink: 0 } },
-            h('button', {
-              type: 'button',
-              onClick: () => triggerGitOpsSync(),
-              className: 'tabular-nums',
-              style: {
-                height: '100%',
-                width: '112px',
-                padding: '0 0.5rem',
-                fontSize: '0.66rem',
-                backgroundColor: '#2A7886',
-                color: '#FFFFFF',
-                borderLeft: '1.5px solid #241529',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.35rem',
-                whiteSpace: 'nowrap',
-                cursor: 'pointer'
-              },
-              title: 'Refresh live commit stream'
-            }, gitOpsSync.status === 'syncing' ? 'SYNCING...' : (gitOpsSync.lastCommitSha ? `HEAD @${gitOpsSync.lastCommitSha}` : 'SYNC')),
             h('a', {
               href: bio.githubUrl,
               target: '_blank',
